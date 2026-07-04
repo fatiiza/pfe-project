@@ -30,15 +30,22 @@ class ContentSeeder extends Seeder
         $this->seedBlog();
         $this->seedPortfolio();
         $this->seedPartners();
+        $this->call(PageContentSeeder::class);
     }
 
     protected function seedSettings(): void
     {
         $settings = [
             ['key' => 'company_name', 'value' => 'Infinity Business Solutions', 'type' => 'string', 'group' => 'general'],
-            ['key' => 'company_email', 'value' => 'info@infinitybs.com', 'type' => 'string', 'group' => 'general'],
-            ['key' => 'company_phone', 'value' => '+1 (555) 123-4567', 'type' => 'string', 'group' => 'general'],
-            ['key' => 'company_address', 'value' => '123 Business Avenue, Suite 500, New York, NY 10001', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'business_sector', 'value' => 'Business Consulting & Digital Solutions', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'company_age', 'value' => '3 years', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'company_email', 'value' => 'hello@infinitybs.com', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'company_phone', 'value' => '0600000000', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'company_address', 'value' => 'N°20 Rue 739 Taghzout 2, Tarrast, Inezgane, Morocco', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'secondary_office', 'value' => 'Casablanca', 'type' => 'string', 'group' => 'general'],
+            ['key' => 'company_ice', 'value' => '003460416000041', 'type' => 'string', 'group' => 'legal'],
+            ['key' => 'company_if', 'value' => '65926629', 'type' => 'string', 'group' => 'legal'],
+            ['key' => 'company_rc', 'value' => 'INZEGANE 30891', 'type' => 'string', 'group' => 'legal'],
             ['key' => 'social_facebook', 'value' => 'https://facebook.com/infinitybs', 'type' => 'url', 'group' => 'social'],
             ['key' => 'social_twitter', 'value' => 'https://twitter.com/infinitybs', 'type' => 'url', 'group' => 'social'],
             ['key' => 'social_linkedin', 'value' => 'https://linkedin.com/company/infinitybs', 'type' => 'url', 'group' => 'social'],

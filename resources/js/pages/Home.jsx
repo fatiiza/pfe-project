@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import SEO from '../components/layout/SEO';
 import ServiceCard from '../components/ui/ServiceCard';
 import ProjectCard from '../components/ui/ProjectCard';
@@ -11,6 +12,7 @@ import useApi from '../hooks/useApi';
 import { publicApi } from '../services/api';
 
 export default function Home() {
+    const { t } = useTranslation();
     const { data: services, loading: servicesLoading } = useApi(() => publicApi.getServices());
     const { data: stats } = useApi(() => publicApi.getStats());
     const { data: projects } = useApi(() => publicApi.getPortfolio());
@@ -47,22 +49,21 @@ export default function Home() {
                             >
                                 <div className="hero-badge">
                                     <span className="pulse-dot" />
-                                    Trusted by 150+ Global Companies
+                                    {t('home.trustedBy')}
                                 </div>
-                                <h1>
-                                    Transform Your Business with{' '}
-                                    <span className="text-gradient">Innovation</span>
+                                <h1 style={{ fontWeight: 800, fontSize: 'clamp(2.5rem, 5vw, 4rem)', letterSpacing: '-0.03em' }}>
+                                    {t('home.heroTitle').split(' ').slice(0, -1).join(' ')}{' '}
+                                    <span className="text-gradient">{t('home.heroTitle').split(' ').pop()}</span>
                                 </h1>
                                 <p className="hero-subtitle">
-                                    We deliver premium consulting, technology, and digital solutions
-                                    that drive measurable growth and lasting competitive advantage.
+                                    {t('home.heroSubtitle')}
                                 </p>
                                 <div className="d-flex flex-wrap gap-3">
                                     <Link to="/request-service" className="btn btn-ibs-primary">
-                                        Start Your Project <i className="bi bi-arrow-right ms-2" />
+                                        {t('home.requestService')} <i className="bi bi-arrow-right ms-2" />
                                     </Link>
                                     <Link to="/book-consultation" className="btn btn-ibs-light">
-                                        Book Consultation
+                                        {t('home.bookConsultation')}
                                     </Link>
                                 </div>
                             </motion.div>
@@ -73,23 +74,24 @@ export default function Home() {
                                 animate={{ opacity: 1, scale: 1 }}
                                 transition={{ duration: 0.8, delay: 0.3 }}
                                 className="glass-card p-4 mt-4"
+                                style={{ border: '1px solid var(--ibs-glass-border)', background: 'var(--ibs-glass-bg)', borderRadius: 'var(--ibs-radius)' }}
                             >
-                                <div className="row g-3 text-center text-white">
+                                <div className="row g-3 text-center text-dark">
                                     <div className="col-6">
-                                        <div className="fs-2 fw-bold">500+</div>
-                                        <small className="opacity-75">Projects</small>
+                                        <div className="fs-2 fw-bold text-gradient">500+</div>
+                                        <small className="text-muted fw-semibold">Projects</small>
                                     </div>
                                     <div className="col-6">
-                                        <div className="fs-2 fw-bold">98%</div>
-                                        <small className="opacity-75">Satisfaction</small>
+                                        <div className="fs-2 fw-bold text-gradient">98%</div>
+                                        <small className="text-muted fw-semibold">Satisfaction</small>
                                     </div>
                                     <div className="col-6">
-                                        <div className="fs-2 fw-bold">12+</div>
-                                        <small className="opacity-75">Years</small>
+                                        <div className="fs-2 fw-bold text-gradient">12+</div>
+                                        <small className="text-muted fw-semibold">Years</small>
                                     </div>
                                     <div className="col-6">
-                                        <div className="fs-2 fw-bold">50+</div>
-                                        <small className="opacity-75">Experts</small>
+                                        <div className="fs-2 fw-bold text-gradient">50+</div>
+                                        <small className="text-muted fw-semibold">Experts</small>
                                     </div>
                                 </div>
                             </motion.div>
@@ -115,10 +117,10 @@ export default function Home() {
             <section className="section-padding">
                 <div className="container">
                     <div className="text-center mb-5">
-                        <span className="section-label">What We Do</span>
-                        <h2 className="section-title">Our Services</h2>
+                        <span className="section-label">{t('nav.services')}</span>
+                        <h2 className="section-title">{t('home.servicesTitle')}</h2>
                         <p className="section-subtitle mx-auto">
-                            Comprehensive solutions tailored to accelerate your business growth.
+                            {t('home.servicesSubtitle')}
                         </p>
                     </div>
                     {servicesLoading ? (
@@ -134,7 +136,7 @@ export default function Home() {
                     )}
                     <div className="text-center mt-5">
                         <Link to="/services" className="btn btn-ibs-outline">
-                            View All Services <i className="bi bi-arrow-right ms-2" />
+                            {t('home.viewAllServices')} <i className="bi bi-arrow-right ms-2" />
                         </Link>
                     </div>
                 </div>
@@ -144,15 +146,16 @@ export default function Home() {
             <section className="section-padding-sm bg-light-section">
                 <div className="container">
                     <div className="text-center mb-4">
-                        <span className="section-label">Trusted Partners</span>
-                        <h2 className="section-title">We Work With Industry Leaders</h2>
+                        <span className="section-label">{t('home.trustedBy')}</span>
+                        <h2 className="section-title" style={{ fontSize: '1.75rem' }}>We Work With Industry Leaders</h2>
                     </div>
                     <div className="row g-3 justify-content-center">
                         {(partners || []).map((partner, i) => (
                             <div key={partner.id || i} className="col-6 col-md-4 col-lg-2">
                                 <motion.div
                                     className="partner-logo"
-                                    whileHover={{ scale: 1.05 }}
+                                    whileHover={{ scale: 1.05, y: -2 }}
+                                    style={{ borderRadius: 'var(--ibs-radius-sm)', border: '1px solid var(--ibs-glass-border)' }}
                                 >
                                     {partner.name}
                                 </motion.div>
@@ -166,8 +169,8 @@ export default function Home() {
             <section className="section-padding">
                 <div className="container">
                     <div className="text-center mb-5">
-                        <span className="section-label">Our Work</span>
-                        <h2 className="section-title">Featured Projects</h2>
+                        <span className="section-label">{t('nav.portfolio')}</span>
+                        <h2 className="section-title">{t('home.recentProjects')}</h2>
                         <p className="section-subtitle mx-auto">
                             Discover how we&apos;ve helped businesses achieve remarkable results.
                         </p>
@@ -181,7 +184,7 @@ export default function Home() {
                     </div>
                     <div className="text-center mt-5">
                         <Link to="/portfolio" className="btn btn-ibs-outline">
-                            View Portfolio <i className="bi bi-arrow-right ms-2" />
+                            {t('home.viewAllProjects')} <i className="bi bi-arrow-right ms-2" />
                         </Link>
                     </div>
                 </div>
@@ -191,7 +194,7 @@ export default function Home() {
             <section className="section-padding bg-dark-section">
                 <div className="container">
                     <div className="text-center mb-5">
-                        <span className="section-label" style={{ color: 'var(--ibs-accent)' }}>Testimonials</span>
+                        <span className="section-label" style={{ color: 'var(--ibs-accent)' }}>{t('home.testimonials')}</span>
                         <h2 className="section-title text-white">What Our Clients Say</h2>
                     </div>
                     <div className="row g-4">
@@ -208,7 +211,7 @@ export default function Home() {
             <section className="section-padding">
                 <div className="container">
                     <div className="text-center mb-5">
-                        <span className="section-label">Insights</span>
+                        <span className="section-label">{t('nav.blog')}</span>
                         <h2 className="section-title">Latest News & Articles</h2>
                     </div>
                     <div className="row g-4">
@@ -220,8 +223,9 @@ export default function Home() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
+                                    style={{ borderRadius: 'var(--ibs-radius)', border: '1px solid var(--ibs-glass-border)' }}
                                 >
-                                    <div className="blog-image">
+                                    <div className="blog-image" style={{ background: 'var(--ibs-gradient)' }}>
                                         <i className={`bi ${post.icon || 'bi-newspaper'}`} />
                                     </div>
                                     <div className="blog-body">
@@ -244,15 +248,22 @@ export default function Home() {
             {/* Newsletter CTA */}
             <section className="section-padding bg-light-section">
                 <div className="container">
-                    <div className="cta-section text-center">
-                        <h2 className="mb-3">Stay Ahead of the Curve</h2>
-                        <p className="mb-4 mx-auto" style={{ maxWidth: '500px' }}>
-                            Subscribe to our newsletter for the latest insights on business transformation and technology trends.
+                    <motion.div 
+                        className="cta-section text-center p-5 card-saas"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true, amount: 0.5 }}
+                        transition={{ duration: 0.6 }}
+                        style={{ background: '#fff', border: '1px solid var(--ibs-glass-border)', borderRadius: 'var(--ibs-radius)', boxShadow: 'var(--ibs-glass-shadow)' }}
+                    >
+                        <h2 className="mb-3 text-gradient">{t('home.ctaTitle')}</h2>
+                        <p className="mb-4 mx-auto text-muted" style={{ maxWidth: '500px' }}>
+                            {t('home.ctaSubtitle')}
                         </p>
                         <div className="mx-auto" style={{ maxWidth: '480px' }}>
                             <NewsletterForm dark />
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
         </>

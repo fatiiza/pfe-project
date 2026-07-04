@@ -80,6 +80,12 @@ Route::prefix('v1')->group(function () {
 
             Route::get('settings', [SettingsController::class, 'index']);
             Route::put('settings', [SettingsController::class, 'update']);
+
+            Route::post('upload', [\App\Http\Controllers\Admin\UploadController::class, 'store']);
+            Route::delete('upload', [\App\Http\Controllers\Admin\UploadController::class, 'destroy']);
+
+            Route::apiResource('testimonials', \App\Http\Controllers\Admin\TestimonialController::class);
+            Route::apiResource('faqs', \App\Http\Controllers\Admin\FaqController::class);
         });
     });
 });

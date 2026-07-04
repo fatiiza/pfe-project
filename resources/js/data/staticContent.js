@@ -2,14 +2,14 @@ export const companyInfo = {
     name: 'Infinity Business Solutions',
     tagline: 'Transforming Businesses Through Innovation & Excellence',
     email: 'hello@infinitybs.com',
-    phone: '+1 (555) 123-4567',
-    address: '123 Innovation Drive, Suite 500, New York, NY 10001',
+    phone: '0600000000',
+    address: 'N°20 Rue 739 Taghzout 2, Tarrast, Inezgane, Morocco',
     hours: 'Mon – Fri: 9:00 AM – 6:00 PM EST',
     social: {
-        linkedin: 'https://linkedin.com',
-        twitter: 'https://twitter.com',
-        facebook: 'https://facebook.com',
-        instagram: 'https://instagram.com',
+        linkedin: 'https://linkedin.com/company/infinitybs',
+        twitter: 'https://twitter.com/infinitybs',
+        facebook: 'https://facebook.com/infinitybs',
+        instagram: 'https://instagram.com/infinitybs',
     },
 };
 

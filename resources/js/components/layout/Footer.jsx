@@ -1,92 +1,104 @@
 import { Link } from 'react-router-dom';
-import { companyInfo } from '../../data/staticContent';
-
-const footerLinks = {
-    services: [
-        { to: '/services/business-consulting', label: 'Business Consulting' },
-        { to: '/services/web-development', label: 'Web Development' },
-        { to: '/services/ai-solutions', label: 'AI Solutions' },
-        { to: '/services/cloud-solutions', label: 'Cloud Solutions' },
-    ],
-    company: [
-        { to: '/about', label: 'About Us' },
-        { to: '/why-choose-us', label: 'Why Choose Us' },
-        { to: '/portfolio', label: 'Portfolio' },
-        { to: '/careers', label: 'Careers' },
-    ],
-    resources: [
-        { to: '/blog', label: 'Blog' },
-        { to: '/faq', label: 'FAQ' },
-        { to: '/pricing', label: 'Pricing' },
-        { to: '/testimonials', label: 'Testimonials' },
-    ],
-    legal: [
-        { to: '/privacy', label: 'Privacy Policy' },
-        { to: '/terms', label: 'Terms of Service' },
-    ],
-};
+import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
+    const { t } = useTranslation();
+    const year = new Date().getFullYear();
+
     return (
         <footer className="ibs-footer">
-            <div className="container">
-                <div className="row g-4">
-                    <div className="col-lg-4">
-                        <div className="footer-brand mb-3">
-                            Infinity<span>BS</span>
+            <div className="footer-main">
+                <div className="container">
+                    <div className="row g-4">
+                        {/* Brand Column */}
+                        <div className="col-lg-4">
+                            <div className="footer-brand mb-3">
+                                <img src="/images/logo.png" alt="Infinity Business Solutions" height="45" className="mb-3" style={{ filter: 'brightness(0) invert(1)' }} />
+                                <p className="footer-desc">Business Consulting &amp; Digital Solutions — Your trusted partner for digital transformation and business growth in Morocco and beyond.</p>
+                            </div>
+                            <div className="footer-contact">
+                                <p><i className="bi bi-geo-alt me-2"></i>N°20 Rue 739 Taghzout 2, Tarrast, Inezgane, Morocco</p>
+                                <p><i className="bi bi-building me-2"></i>Secondary Office: Casablanca</p>
+                                <p><i className="bi bi-telephone me-2"></i><a href="tel:0600000000">0600000000</a></p>
+                                <p><i className="bi bi-envelope me-2"></i><a href="mailto:hello@infinitybs.com">hello@infinitybs.com</a></p>
+                            </div>
+                            <div className="footer-social mt-3">
+                                <a href="https://linkedin.com/company/infinitybs" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i className="bi bi-linkedin"></i></a>
+                                <a href="https://facebook.com/infinitybs" target="_blank" rel="noreferrer" aria-label="Facebook"><i className="bi bi-facebook"></i></a>
+                                <a href="https://twitter.com/infinitybs" target="_blank" rel="noreferrer" aria-label="Twitter"><i className="bi bi-twitter-x"></i></a>
+                                <a href="https://instagram.com/infinitybs" target="_blank" rel="noreferrer" aria-label="Instagram"><i className="bi bi-instagram"></i></a>
+                            </div>
                         </div>
-                        <p className="mb-3">{companyInfo.tagline}</p>
-                        <div className="social-links">
-                            <a href={companyInfo.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                                <i className="bi bi-linkedin" />
-                            </a>
-                            <a href={companyInfo.social.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
-                                <i className="bi bi-twitter-x" />
-                            </a>
-                            <a href={companyInfo.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                                <i className="bi bi-facebook" />
-                            </a>
-                            <a href={companyInfo.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                                <i className="bi bi-instagram" />
-                            </a>
+
+                        {/* Quick Links — Company */}
+                        <div className="col-6 col-lg-2">
+                            <h6 className="footer-heading">{t('footer.company')}</h6>
+                            <ul className="footer-links">
+                                <li><Link to="/about">{t('nav.about')}</Link></li>
+                                <li><Link to="/services">{t('nav.services')}</Link></li>
+                                <li><Link to="/portfolio">{t('nav.portfolio')}</Link></li>
+                                <li><Link to="/blog">{t('nav.blog')}</Link></li>
+                                <li><Link to="/careers">Careers</Link></li>
+                            </ul>
                         </div>
-                    </div>
 
-                    <div className="col-6 col-md-3 col-lg-2">
-                        <h5>Services</h5>
-                        {footerLinks.services.map((link) => (
-                            <Link key={link.to} to={link.to}>{link.label}</Link>
-                        ))}
-                    </div>
+                        {/* Quick Links — Services */}
+                        <div className="col-6 col-lg-2">
+                            <h6 className="footer-heading">{t('footer.services')}</h6>
+                            <ul className="footer-links">
+                                <li><Link to="/services/business-consulting">{t('nav.businessConsulting')}</Link></li>
+                                <li><Link to="/services/web-development">{t('nav.webDevelopment')}</Link></li>
+                                <li><Link to="/services/mobile-development">{t('nav.mobileDevelopment')}</Link></li>
+                                <li><Link to="/services/ai-solutions">{t('nav.aiSolutions')}</Link></li>
+                                <li><Link to="/services/cloud-solutions">{t('nav.cloudSolutions')}</Link></li>
+                            </ul>
+                        </div>
 
-                    <div className="col-6 col-md-3 col-lg-2">
-                        <h5>Company</h5>
-                        {footerLinks.company.map((link) => (
-                            <Link key={link.to} to={link.to}>{link.label}</Link>
-                        ))}
-                    </div>
-
-                    <div className="col-6 col-md-3 col-lg-2">
-                        <h5>Resources</h5>
-                        {footerLinks.resources.map((link) => (
-                            <Link key={link.to} to={link.to}>{link.label}</Link>
-                        ))}
-                    </div>
-
-                    <div className="col-6 col-md-3 col-lg-2">
-                        <h5>Contact</h5>
-                        <p className="mb-1"><i className="bi bi-envelope me-2" />{companyInfo.email}</p>
-                        <p className="mb-1"><i className="bi bi-telephone me-2" />{companyInfo.phone}</p>
-                        <p className="mb-0"><i className="bi bi-geo-alt me-2" />{companyInfo.address}</p>
+                        {/* Newsletter + Legal */}
+                        <div className="col-lg-4">
+                            <h6 className="footer-heading">{t('footer.newsletter')}</h6>
+                            <p className="footer-desc">{t('footer.newsletterText')}</p>
+                            <form className="footer-newsletter" onSubmit={(e) => e.preventDefault()}>
+                                <div className="input-group">
+                                    <input
+                                        type="email"
+                                        className="form-control"
+                                        placeholder={t('footer.emailPlaceholder')}
+                                        required
+                                    />
+                                    <button className="btn btn-ibs-primary" type="submit">
+                                        {t('footer.subscribe')}
+                                    </button>
+                                </div>
+                            </form>
+                            <div className="footer-legal mt-3">
+                                <small>
+                                    <span>ICE: 003460416000041</span>
+                                    <span className="mx-2">|</span>
+                                    <span>IF: 65926629</span>
+                                    <span className="mx-2">|</span>
+                                    <span>RC: INZEGANE 30891</span>
+                                </small>
+                            </div>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <div className="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-                    <span>&copy; {new Date().getFullYear()} {companyInfo.name}. All rights reserved.</span>
-                    <div className="d-flex gap-3">
-                        {footerLinks.legal.map((link) => (
-                            <Link key={link.to} to={link.to}>{link.label}</Link>
-                        ))}
+            {/* Footer Bottom Bar */}
+            <div className="footer-bottom">
+                <div className="container">
+                    <div className="row align-items-center">
+                        <div className="col-md-6">
+                            <p className="mb-0">
+                                &copy; {year} Infinity Business Solutions. {t('footer.allRightsReserved')}
+                            </p>
+                        </div>
+                        <div className="col-md-6 text-md-end mt-2 mt-md-0">
+                            <Link to="/privacy" className="me-3">{t('footer.privacy')}</Link>
+                            <Link to="/terms" className="me-3">{t('footer.terms')}</Link>
+                            <Link to="/contact">{t('nav.contact')}</Link>
+                        </div>
                     </div>
                 </div>
             </div>

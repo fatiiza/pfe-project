@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
             return;
         }
         try {
-            const { data } = await adminApi.get('/auth/me');
+            const { data } = await adminApi.get('/me');
             setUser(data.user || data);
             localStorage.setItem('admin_user', JSON.stringify(data.user || data));
         } catch {
@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
     }, [fetchUser]);
 
     const login = async (email, password, remember = false) => {
-        const { data } = await adminApi.post('/auth/login', { email, password, remember });
+        const { data } = await adminApi.post('/login', { email, password, remember });
         const token = data.token || data.access_token;
         localStorage.setItem(TOKEN_KEY, token);
         const userData = data.user || data;
@@ -46,7 +46,7 @@ export function AuthProvider({ children }) {
 
     const logout = async () => {
         try {
-            await adminApi.post('/auth/logout');
+            await adminApi.post('/logout');
         } catch {
             // ignore logout errors
         }
@@ -55,9 +55,9 @@ export function AuthProvider({ children }) {
         setUser(null);
     };
 
-    const forgotPassword = (email) => adminApi.post('/auth/forgot-password', { email });
+    const forgotPassword = (email) => adminApi.post('/forgot-password', { email });
 
-    const resetPassword = (payload) => adminApi.post('/auth/reset-password', payload);
+    const resetPassword = (payload) => adminApi.post('/reset-password', payload);
 
     return (
         <AuthContext.Provider value={{ user, loading, login, logout, forgotPassword, resetPassword, isAuthenticated: !!user }}>

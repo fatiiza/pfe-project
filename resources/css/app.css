@@ -2,24 +2,24 @@
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
 :root {
-    --ibs-primary: #0066CC;
-    --ibs-primary-dark: #004d99;
-    --ibs-primary-light: #3385d6;
-    --ibs-dark: #1a1a2e;
-    --ibs-dark-soft: #2d2d44;
-    --ibs-accent: #00d4aa;
-    --ibs-accent-secondary: #7c3aed;
-    --ibs-gradient: linear-gradient(135deg, #0066CC 0%, #7c3aed 50%, #00d4aa 100%);
-    --ibs-gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-    --ibs-glass-bg: rgba(255, 255, 255, 0.08);
-    --ibs-glass-border: rgba(255, 255, 255, 0.18);
-    --ibs-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-    --ibs-text-muted: #6c757d;
-    --ibs-light-bg: #f8f9fc;
+    --ibs-primary: #5B5FEF;
+    --ibs-primary-dark: #4A4DDF;
+    --ibs-primary-light: #7377F2;
+    --ibs-dark: #1E293B;
+    --ibs-dark-soft: #334155;
+    --ibs-accent: #8B5CF6;
+    --ibs-accent-secondary: #7C4DFF;
+    --ibs-gradient: linear-gradient(135deg, #5B5FEF 0%, #7C4DFF 100%);
+    --ibs-gradient-dark: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    --ibs-glass-bg: rgba(255, 255, 255, 0.7);
+    --ibs-glass-border: rgba(229, 231, 235, 0.5);
+    --ibs-glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+    --ibs-text-muted: #64748B;
+    --ibs-light-bg: #F8FAFC;
     --ibs-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --ibs-radius: 16px;
-    --ibs-radius-sm: 10px;
-    --ibs-transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --ibs-radius: 12px;
+    --ibs-radius-sm: 8px;
+    --ibs-transition: all 0.2s ease-in-out;
 }
 
 *, *::before, *::after {
@@ -164,10 +164,10 @@ img {
 
 /* Navbar */
 .ibs-navbar {
-    background: rgba(26, 26, 46, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
     padding: 0.85rem 0;
     transition: var(--ibs-transition);
     z-index: 1050;
@@ -175,13 +175,13 @@ img {
 
 .ibs-navbar.scrolled {
     padding: 0.5rem 0;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
 }
 
 .ibs-navbar .navbar-brand {
     font-weight: 800;
     font-size: 1.35rem;
-    color: #fff;
+    color: var(--ibs-dark);
 }
 
 .ibs-navbar .navbar-brand span {
@@ -189,7 +189,7 @@ img {
 }
 
 .ibs-navbar .nav-link {
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--ibs-text-muted);
     font-weight: 500;
     font-size: 0.95rem;
     padding: 0.5rem 1rem !important;
@@ -199,29 +199,31 @@ img {
 
 .ibs-navbar .nav-link:hover,
 .ibs-navbar .nav-link.active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
+    color: var(--ibs-primary);
+    background: rgba(91, 95, 239, 0.08);
 }
 
 .ibs-navbar .dropdown-menu {
-    background: rgba(26, 26, 46, 0.97);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--ibs-glass-border);
     border-radius: var(--ibs-radius-sm);
     padding: 0.5rem;
     margin-top: 0.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
 .ibs-navbar .dropdown-item {
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--ibs-dark);
     border-radius: 6px;
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
+    font-weight: 500;
 }
 
 .ibs-navbar .dropdown-item:hover {
-    background: rgba(0, 102, 204, 0.3);
-    color: #fff;
+    background: rgba(91, 95, 239, 0.08);
+    color: var(--ibs-primary);
 }
 
 /* Hero */
@@ -1046,3 +1048,185 @@ img {
 .toast-success {
     border-left: 4px solid var(--ibs-accent) !important;
 }
+
+/* =====================================================
+   FOOTER STYLES
+   ===================================================== */
+.ibs-footer {
+    background: #0f172a;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: auto;
+}
+
+.footer-main {
+    padding: 4rem 0 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-brand img {
+    max-height: 45px;
+}
+
+.footer-desc {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.footer-contact p {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 6px;
+}
+
+.footer-contact a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-contact a:hover {
+    color: #ffffff;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.footer-social a:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.footer-heading {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.2s, padding-left 0.2s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    padding-left: 4px;
+}
+
+.footer-newsletter .form-control {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.875rem;
+}
+
+.footer-newsletter .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-newsletter .form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #2563eb;
+    box-shadow: none;
+    color: #ffffff;
+}
+
+.footer-legal {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.75rem;
+}
+
+.footer-bottom {
+    padding: 1.25rem 0;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.4);
+    border-top: none;
+    margin-top: 0;
+}
+
+.footer-bottom a {
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-bottom a:hover {
+    color: #ffffff;
+}
+
+/* =====================================================
+   LANGUAGE SWITCHER
+   ===================================================== */
+.ibs-navbar .lang-switcher .dropdown-menu {
+    border: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    padding: 8px;
+    min-width: 140px;
+    background: #ffffff;
+}
+
+.ibs-navbar .lang-switcher .dropdown-item {
+    border-radius: 6px;
+    font-size: 0.875rem;
+    padding: 7px 14px;
+    color: #374151;
+    transition: background 0.15s;
+}
+
+.ibs-navbar .lang-switcher .dropdown-item:hover,
+.ibs-navbar .lang-switcher .dropdown-item.active {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.ibs-navbar .btn-lang {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ibs-navbar .btn-lang:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #ffffff;
+}
+

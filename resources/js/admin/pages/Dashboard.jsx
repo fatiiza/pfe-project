@@ -87,8 +87,8 @@ export default function Dashboard() {
         datasets: [{
             label: 'Revenue',
             data: data?.charts?.revenue?.data || [0, 0, 0, 0, 0, 0],
-            borderColor: '#2563eb',
-            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+            borderColor: '#5B5FEF',
+            backgroundColor: 'rgba(91, 95, 239, 0.1)',
             fill: true,
             tension: 0.4,
         }],
@@ -99,7 +99,7 @@ export default function Dashboard() {
         datasets: [{
             label: 'Requests',
             data: data?.charts?.requests?.data || [0, 0, 0, 0, 0, 0, 0],
-            backgroundColor: '#0ea5e9',
+            backgroundColor: '#8B5CF6',
             borderRadius: 6,
         }],
     };
@@ -108,7 +108,7 @@ export default function Dashboard() {
         labels: data?.charts?.clients?.labels || ['New', 'Active', 'Inactive'],
         datasets: [{
             data: data?.charts?.clients?.data || [0, 0, 0],
-            backgroundColor: ['#2563eb', '#10b981', '#94a3b8'],
+            backgroundColor: ['#5B5FEF', '#10B981', '#64748B'],
         }],
     };
 
@@ -135,16 +135,16 @@ export default function Dashboard() {
 
             <div className="row g-3 mb-4">
                 <div className="col-sm-6 col-xl-3">
-                    <StatCard icon="bi-currency-dollar" iconBg="linear-gradient(135deg, #2563eb, #1d4ed8)" label="Total Revenue" value={stats.revenue?.value} change={stats.revenue?.change} changeType={stats.revenue?.type} />
+                    <StatCard icon="bi-currency-dollar" iconBg="linear-gradient(135deg, #5B5FEF, #7C4DFF)" label="Total Revenue" value={stats.revenue?.value} change={stats.revenue?.change} changeType={stats.revenue?.type} />
                 </div>
                 <div className="col-sm-6 col-xl-3">
-                    <StatCard icon="bi-people" iconBg="linear-gradient(135deg, #10b981, #059669)" label="Total Clients" value={stats.clients?.value} change={stats.clients?.change} changeType={stats.clients?.type} />
+                    <StatCard icon="bi-people" iconBg="linear-gradient(135deg, #10B981, #059669)" label="Total Clients" value={stats.clients?.value} change={stats.clients?.change} changeType={stats.clients?.type} />
                 </div>
                 <div className="col-sm-6 col-xl-3">
-                    <StatCard icon="bi-inbox" iconBg="linear-gradient(135deg, #f59e0b, #d97706)" label="Open Requests" value={stats.requests?.value} change={stats.requests?.change} changeType={stats.requests?.type} />
+                    <StatCard icon="bi-inbox" iconBg="linear-gradient(135deg, #F59E0B, #D97706)" label="Open Requests" value={stats.requests?.value} change={stats.requests?.change} changeType={stats.requests?.type} />
                 </div>
                 <div className="col-sm-6 col-xl-3">
-                    <StatCard icon="bi-calendar-event" iconBg="linear-gradient(135deg, #8b5cf6, #7c3aed)" label="Upcoming Meetings" value={stats.meetings?.value} change={stats.meetings?.change} changeType={stats.meetings?.type} />
+                    <StatCard icon="bi-calendar-event" iconBg="linear-gradient(135deg, #8B5CF6, #7C4DFF)" label="Upcoming Meetings" value={stats.meetings?.value} change={stats.meetings?.change} changeType={stats.meetings?.type} />
                 </div>
             </div>
 
